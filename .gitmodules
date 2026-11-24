@@ -1,0 +1,18 @@
+[submodule "rocket-chip"]
+	path = rocket-chip
+	url = https://github.com/chipsalliance/rocket-chip.git
+[submodule "boom"]
+	path = boom
+	url = https://github.com/riscv-boom/riscv-boom.git
+[submodule "cde"]
+	path = cde
+	url = https://github.com/chipsalliance/cde.git
+[submodule "diplomacy"]
+	path = diplomacy
+	url = https://github.com/chipsalliance/diplomacy.git
+[submodule "hardfloat"]
+	path = hardfloat
+	url = https://github.com/ucb-bar/berkeley-hardfloat.git
+[submodule "pmu"]
+	path = pmu
+	url = https://github.com/ucb-bar/pmu.git
