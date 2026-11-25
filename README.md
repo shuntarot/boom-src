@@ -19,13 +19,18 @@ Verilog: no randomization, no source locators, no external modules.
 | Output | Config | Core |
 |---|---|---|
 | `v3-w2/BoomTop.sv` | `BoomV3W2Config` | BOOM v3 (SonicBOOM), BOOM's `MediumBoom`: fetch 4, decode 2, ROB 64, TAGE-L |
+| `v3-w4/BoomTop.sv` | `BoomV3W4Config` | BOOM v3 (SonicBOOM), BOOM's `MegaBoom`: fetch 8, decode 4, ROB 128, TAGE-L |
+
+The width in a name is the decode width. Each config is BOOM's own, as
+BOOM sets it (`WithNMediumBooms`, `WithNMegaBooms`): a wider one has larger
+caches too.
 
 ## BoomTop
 
 | | |
 |---|---|
 | Core | one BOOM, RV64GC (`rv64imafdc`), Sv39, FPU |
-| L1 | I 16 KB, D 16 KB, 4 ways, 64-byte lines; the data cache is non-blocking (2 MSHRs) |
+| L1 | `v3-w2`: I 16 KB, D 16 KB, 4 ways, 64-byte lines; the data cache is non-blocking (2 MSHRs). `v3-w4`: I 32 KB, D 32 KB, 8 ways, 8 MSHRs, next-line prefetching |
 | L2 | none; a broadcast hub keeps the L1 coherent |
 | Memory | 2 GB at 0x8000_0000 on one 64-bit AXI4 port (`mem_axi4_0`) |
 | Uncached window | 32 MB at 0x8200_0000, inside memory: the core does not cache it, so a host sees what the core writes there |

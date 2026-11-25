@@ -54,6 +54,15 @@ class BoomV3W2Config extends Config(
   new BoomBaseConfig
 )
 
+/** BOOM v3, decode width 4 (BOOM's MegaBoom), as BOOM sets it: fetch 8,
+  * ROB 128, TAGE-L, 32 KB L1 I and D caches (8 ways), a non-blocking data
+  * cache (8 MSHRs) with next-line prefetching.
+  */
+class BoomV3W4Config extends Config(
+  new boom.v3.common.WithNMegaBooms(1) ++
+  new BoomBaseConfig
+)
+
 class WithMemPort(b: BigInt, n: BigInt) extends Config((site, here, up) => {
   case ExtMem => up(ExtMem, site).map(
     x => x.copy(master = x.master.copy(base = b, size = n, idBits = 6)))

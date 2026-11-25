@@ -23,3 +23,8 @@ object V3W2Main extends App {
   implicit val p: org.chipsalliance.cde.config.Parameters = new BoomV3W2Config()
   Emit(new BoomTop(), args)
 }
+
+object V3W4Main extends App {
+  implicit val p: org.chipsalliance.cde.config.Parameters = new BoomV3W4Config()
+  Emit(new BoomTop(), args)
+}

@@ -7,11 +7,15 @@ SBT       ?= sbt -batch
 OUTPUTS   := outputs
 SOURCES   := build.sbt $(wildcard src/main/scala/*.scala) bootrom/bootrom.img
 
-all: $(OUTPUTS)/v3-w2/BoomTop.sv
+all: $(OUTPUTS)/v3-w2/BoomTop.sv $(OUTPUTS)/v3-w4/BoomTop.sv
 
 # BOOM v3, decode width 2
 $(OUTPUTS)/v3-w2/BoomTop.sv: $(SOURCES)
 	$(SBT) "boomSrc/runMain boomsrc.V3W2Main --target-dir $(OUTPUTS)/v3-w2"
+
+# BOOM v3, decode width 4
+$(OUTPUTS)/v3-w4/BoomTop.sv: $(SOURCES)
+	$(SBT) "boomSrc/runMain boomsrc.V3W4Main --target-dir $(OUTPUTS)/v3-w4"
 
 clean:
 	rm -rf $(OUTPUTS)
